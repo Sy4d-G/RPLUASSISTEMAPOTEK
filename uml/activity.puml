@@ -1,0 +1,29 @@
+@startuml
+start
+:Pasien datang;
+:Ambil nomor antrian;
+if (Bawa resep?) then (Ya)
+  :Serahkan resep ke admin;
+  :Input data pasien;
+  :Cek stok obat;
+  if (Obat tersedia?) then (Ya)
+    :Apoteker verifikasi resep;
+    if (Resep valid?) then (Ya)
+      :Asisten menyiapkan obat;
+      :Apoteker validasi akhir;
+      :Obat diberikan ke pasien;
+      :Konseling pasien;
+      :Pembayaran di kasir;
+      :Cetak struk;
+    else (Tidak)
+      :Resep ditolak;
+    endif
+  else (Tidak)
+    :Informasikan obat tidak tersedia;
+  endif
+else (Tidak)
+  :Pasien beli obat bebas;
+  :Pembayaran di kasir;
+endif
+stop
+@enduml

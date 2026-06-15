@@ -1,0 +1,23 @@
+@startuml
+actor Pasien
+participant Admin
+participant "Asisten Apoteker" as AA
+participant Apoteker
+participant Kasir
+Pasien -> Admin: Datang & serahkan resep
+Admin -> Admin: Input data pasien
+Admin -> AA: Kirim resep
+AA -> Apoteker: Minta verifikasi resep
+Apoteker -> Apoteker: Cek keaslian & dosis
+alt Resep valid
+  Apoteker -> AA: Resep disetujui
+  AA -> AA: Siapkan obat
+  AA -> Apoteker: Validasi akhir
+  Apoteker -> Pasien: Serahkan obat & konseling
+  Pasien -> Kasir: Pembayaran
+  Kasir -> Kasir: Hitung total
+  Kasir -> Pasien: Berikan struk
+else Resep tidak valid
+  Apoteker -> Pasien: Resep ditolak
+end
+@enduml

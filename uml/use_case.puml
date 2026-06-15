@@ -1,0 +1,21 @@
+@startuml
+left to right direction
+actor Pasien
+actor "Customer Service/Admin" as Admin
+actor Apoteker
+actor "Asisten Apoteker" as AA
+actor Kasir
+rectangle "Sistem Pelayanan Apotek" {
+ Pasien --> (Datang ke Apotek)
+ Pasien --> (Menyerahkan Resep)
+ Admin --> (Input Data Pasien)
+ Admin --> (Cek Stok Obat)
+ Apoteker --> (Verifikasi Resep)
+ AA --> (Menyiapkan Obat)
+ Apoteker --> (Validasi Akhir)
+ Apoteker --> (Konseling Pasien)
+ Kasir --> (Proses Pembayaran)
+ Kasir --> (Cetak Struk)
+ Admin --> (Lihat Laporan)
+}
+@enduml
